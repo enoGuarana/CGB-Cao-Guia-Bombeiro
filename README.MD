@@ -1,5 +1,8 @@
 # CanineVision AI: Video-Based Behavioral Classifier for Service Dog Aptitude
 
+> **Project status: concept and design proposal.** This repository documents the problem, the proposed solution and the planned architecture, plus a code skeleton (`src/`). **No model has been trained yet:** `src/predict.py` returns placeholder values, and the figures quoted below are illustrative targets, not measured results.
+
+
 **CanineVision AI** is a decision support tool designed to objectively assess the behavioral suitability of dogs in specialized training programs. By analyzing training footage through **3D CNNs** and **Pose Estimation**, the system predicts training success probability and flags critical behavioral risks early in the process.
 
 > **The Philosophy:** The model does not decide if a dog is fit. It provides objective data; the instructor decides with the data.
@@ -56,17 +59,26 @@ By implementing CanineVision AI, training organizations can achieve:
 * **Animal Welfare:** Reduce stress for unsuitable dogs by rehoming them sooner.
 * **Standardization:** Minimize the discrepancy between different instructors' evaluations.
 
-## 🚀 Installation & Usage
+## 🚀 Repository contents
 
-*(Instructions for environment setup and running the inference scripts will be placed here.)*
+| Path | What it is |
+| --- | --- |
+| `src/utils.py` | Video loading and frame preprocessing with OpenCV (implemented) |
+| `src/predict.py` | `CanineVisionPredictor` interface: output format and recommendation thresholds (inference is a placeholder) |
+| `notebooks/` | Reserved for data exploration |
 
 ```bash
-# Example setup
-git clone https://github.com/your-repo/caninevision-ai.git
-cd caninevision-ai
+git clone https://github.com/enoGuarana/CanineVision-AI.git
+cd CanineVision-AI
 pip install -r requirements.txt
-
 ```
+
+## 🗺️ Roadmap
+
+1. Collect and label a first set of public training videos.
+2. Baseline: pretrained video model (TimeSformer or I3D) fine-tuned on the labels.
+3. Pose-estimation features for the Critical Behavioral Indicators.
+4. Evaluation with instructors: agreement between model indicators and human assessment.
 
 ---
 
