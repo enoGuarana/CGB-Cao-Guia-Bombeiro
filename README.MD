@@ -1,89 +1,59 @@
-# CanineVision AI: Video-Based Behavioral Classifier for Service Dog Aptitude
+# CanineVision AI · Dog training operations dashboard
 
-> **Project status: concept and design proposal.** This repository documents the problem, the proposed solution and the planned architecture, plus a code skeleton (`src/`). **No model has been trained yet:** `src/predict.py` returns placeholder values, and the figures quoted below are illustrative targets, not measured results.
+> **A working, local-first prototype.** Track dogs, instructor observations, training sessions, goals and care follow-ups in one responsive interface. The dashboard is an independent project and is **not an official CBMDF system**.
 
+![CanineVision dashboard on desktop](docs/screenshots/dashboard-desktop.png)
 
-**CanineVision AI** is a decision support tool designed to objectively assess the behavioral suitability of dogs in specialized training programs. By analyzing training footage through **3D CNNs** and **Pose Estimation**, the system predicts training success probability and flags critical behavioral risks early in the process.
+[Mobile screen](docs/screenshots/dashboard-mobile.png) · [Open the web app](https://enoguarana.github.io/CanineVision-AI/)
 
-> **The Philosophy:** The model does not decide if a dog is fit. It provides objective data; the instructor decides with the data.
+## What works today
 
-## 🔍 The Problem
+- Register and edit dog profiles, including stage, trainer, status, notes and an optional compressed photo.
+- Search and filter profiles; inspect a dog's assessment, training, goal and care history.
+- Record behavior on five observable criteria. The 0–100 score is calculated from **instructor-entered ratings**, not video inference.
+- Record training sessions, outcomes, duration and next date. Track goals and mark them complete.
+- Record consultations, vaccines and other care with optional follow-up dates; flag overdue or upcoming items.
+- Filter reports by dog and date, print a summary, export a CSV, and back up or restore the complete local dataset as JSON.
+- Explore separate **fictional** demo records without mixing them into personal records.
 
-Service dog training programs face significant challenges regarding retention, cost, and consistency:
+The user-provided photo is used in the dashboard hero and sidebar. It does not identify any of the fictional demo dogs.
 
-* **High Dropout Rate:** Approximately 30-50% of dogs are discharged due to behavioral unsuitability.
-* **Subjectivity:** Assessment relies on human observation, leading to inconsistencies (e.g., different instructors reaching opposite conclusions).
-* **High Costs:** Training a single dog costs **R$ 15k – 25k (~$3k–$5k USD)** over 18 months. Early failure leads to significant financial loss.
-* **Animal Welfare:** Late detection of unsuitability prolongs stress for animals in environments where they cannot thrive.
+## Behavioral score
 
-### 💸 Cost of Consequences
+Each criterion is rated from 1 to 5. The weighted, normalized sum maps all ones to 0 and all fives to 100:
 
-| Consequence | Real Cost Impact |
-| --- | --- |
-| **Late Discharge** | R$ 15k–25k wasted per dog (18 months of training). |
-| **False Positive** | Risk of accidents with users + psychological trauma to the dog. |
-| **False Negative** | Loss of potential + unnecessary stress to the animal. |
-| **Instructor Discrepancy** | Rework and delays required due to conflicting evaluations. |
+| Criterion | Weight |
+| --- | ---: |
+| Focus | 25% |
+| Response to distractions | 20% |
+| Recovery after a disruption | 20% |
+| Commands | 20% |
+| Welfare | 15% |
 
-## 💡 The Solution
+The score supports **trend review** only. It is not a probability of success, a diagnosis, or an automated admission/discharge decision. The instructor remains responsible for interpreting observations. Care dates do not replace veterinary records or advice.
 
-CanineVision AI acts as a **Decision Support Tool** that standardizes subjective criteria into objective metrics.
+## Run locally
 
-Instead of a simple "Pass/Fail," the model provides granular insights:
-
-> *"This dog ignored 7/10 distractions (class average: 8.2) and took 22s to recover focus after a disruptive event (critical limit: 15s)."*
-
-### How It Works
-
-1. **Input:** Video footage of dogs during standardized training modules.
-2. **Processing:** AI analyzes behavior sequences and temporal pose estimation.
-3. **Output:** Success probability score + Critical Behavioral Indicators (CBIs).
-4. **Decision:** The instructor uses this data to confirm or review discharge decisions.
-
-## 🛠 Technical Approach
-
-| Component | Technology / Source |
-| --- | --- |
-| **Core Model** | 3D CNN (I3D) or TimeSformer |
-| **Pose Estimation** | DeepLabCut (Synthetic Data Generation) |
-| **Data Sources** | Public Training Videos (YouTube: Lobo Bravo, Guide Dogs UK) |
-| **Labels** | Partnership with schools (e.g., "ignores distractions", "maintains posture") |
-| **Stack** | Python, PyTorch / TensorFlow, OpenCV, Pandas |
-
-## 📈 Impact Analysis
-
-By implementing CanineVision AI, training organizations can achieve:
-
-* **Cost Reduction:** Save resources by identifying unsuitable candidates early in the pipeline.
-* **Optimized Resources:** Focus training efforts on dogs with the highest success probabilities.
-* **Animal Welfare:** Reduce stress for unsuitable dogs by rehoming them sooner.
-* **Standardization:** Minimize the discrepancy between different instructors' evaluations.
-
-## 🚀 Repository contents
-
-| Path | What it is |
-| --- | --- |
-| `src/utils.py` | Video loading and frame preprocessing with OpenCV (implemented) |
-| `src/predict.py` | `CanineVisionPredictor` interface: output format and recommendation thresholds (inference is a placeholder) |
-| `notebooks/` | Reserved for data exploration |
+No build step or Python dependency is needed for the dashboard:
 
 ```bash
-git clone https://github.com/enoGuarana/CanineVision-AI.git
-cd CanineVision-AI
-pip install -r requirements.txt
+python -m http.server 8000 --directory web
 ```
 
-## 🗺️ Roadmap
+Open `http://localhost:8000/`. Records are saved to this browser's local storage. They do not sync across devices or users. Export a JSON backup before clearing browser data. Do not use this static prototype for shared or sensitive operational records without authentication, managed storage, audit history and an agreed retention policy.
 
-1. Collect and label a first set of public training videos.
-2. Baseline: pretrained video model (TimeSformer or I3D) fine-tuned on the labels.
-3. Pose-estimation features for the Critical Behavioral Indicators.
-4. Evaluation with instructors: agreement between model indicators and human assessment.
+Run the rubric and backup validation tests with Node.js 20+:
 
----
+```bash
+node --test tests/core.test.mjs
+```
 
-## 🤝 Contributing
+## Project status and next steps
 
-Contributions are welcome! Please feel free to submit a **Pull Request**.
+The earlier `src/predict.py` returned a fixed 84% success probability regardless of video. That placeholder has been removed: the module now raises an explicit `NotImplementedError`. There is **no trained or validated video model** in this repository. The Python dependencies and `src/utils.py` remain as an experimental research scaffold. A future inference release would require consented footage, a documented dataset, instructor agreement, model evaluation across settings and appropriate privacy controls before displaying any prediction.
 
-For **partnerships** or **data collaboration** (especially with training schools), please open an issue or contact the maintainers directly.
+The reference CBMDF guide-dog app was accessible only at its Google sign-in screen during implementation. This dashboard follows the visible visual direction and the requested workflow areas, but does not claim feature-for-feature parity with authenticated screens.
+
+## License
+
+See [LICENSE](LICENSE).
