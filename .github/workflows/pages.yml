@@ -1,4 +1,4 @@
-name: Publish CanineVision dashboard
+name: Publish CGB dashboard
 
 on:
   push:

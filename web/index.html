@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#8e1026">
-  <meta name="description" content="CanineVision: acompanhamento de cães em treinamento, avaliações comportamentais e histórico operacional.">
-  <title>CanineVision | Acompanhamento canino</title>
+  <meta name="description" content="CGB, Cão-Guia Bombeiro: acompanhamento de cães em treinamento, avaliações comportamentais e histórico operacional. Protótipo independente.">
+  <title>CGB | Cão-Guia Bombeiro</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -13,9 +15,9 @@
   <a class="skip-link" href="#main">Ir para o conteúdo</a>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
-      <a class="brand" href="#overview" aria-label="CanineVision, início">
+      <a class="brand" href="#overview" aria-label="CGB, Cão-Guia Bombeiro, início">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        <span><strong>Canine<span>Vision</span></strong><small>TRAINING INTELLIGENCE</small></span>
+        <span><strong>CGB</strong><small>CÃO-GUIA BOMBEIRO</small></span>
       </a>
       <div class="sidebar-label">ESPAÇO DE TRABALHO</div>
       <nav id="navigation"></nav>
@@ -28,11 +30,11 @@
     <div class="main-column">
       <header class="topbar">
         <button id="menu-button" class="icon-button mobile-only" aria-label="Abrir navegação" aria-expanded="false">☰</button>
-        <div class="crumb"><span>CanineVision</span><b>/</b><strong id="page-name">Visão geral</strong></div>
-        <div class="top-actions"><span class="workspace-pill" id="workspace-pill">DADOS DE EXEMPLO</span><button class="button subtle" id="workspace-toggle" type="button">Usar meus registros</button></div>
+        <div class="crumb"><span>CGB</span><b>/</b><strong id="page-name">Visão geral</strong></div>
+        <div class="top-actions"><button class="button subtle" id="search-button" type="button" aria-label="Busca global" title="Buscar cães, famílias e ninhadas">⌕ <span class="search-label">Buscar</span></button><span class="workspace-pill" id="workspace-pill">DADOS DE EXEMPLO</span><button class="button subtle" id="workspace-toggle" type="button">Usar meus registros</button></div>
       </header>
       <main id="main" tabindex="-1"></main>
-      <footer class="footer">CanineVision AI · Protótipo local de acompanhamento · Nenhum dado é enviado a um servidor</footer>
+      <footer class="footer">CGB · Cão-Guia Bombeiro · Protótipo independente · Dados salvos neste navegador</footer>
     </div>
   </div>
   <dialog id="editor" aria-labelledby="editor-title"><div id="editor-content"></div></dialog>

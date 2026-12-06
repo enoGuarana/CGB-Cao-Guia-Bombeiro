@@ -1,0 +1,11 @@
+{
+  "name": "CGB · Cão-Guia Bombeiro",
+  "short_name": "CGB",
+  "description": "Protótipo independente de acompanhamento canino",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#8e1026",
+  "icons": [{"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

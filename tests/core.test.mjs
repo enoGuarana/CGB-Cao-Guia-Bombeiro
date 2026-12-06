@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scoreAssessment, scoreBand, dueState, latestAssessment, emptyData, normalizeData } from '../web/core.mjs';
+import { scoreAssessment, scoreBand, dueState, latestAssessment, emptyData, normalizeData, feedStock, alertsFor, socialQuestions } from '../web/core.mjs';
 
 test('weighted rubric maps all ones to zero and all fives to 100', () => {
   assert.equal(scoreAssessment({focus:1,distractions:1,recovery:1,commands:1,welfare:1}),0);
@@ -25,4 +25,32 @@ test('backup rejects orphan records and invalid ratings', () => {
   assert.equal(normalizeData(data).dogs.length,1);
   assert.throws(() => normalizeData({...data,assessments:[{...data.assessments[0],dogId:'missing'}]}));
   assert.throws(() => normalizeData({...data,assessments:[{...data.assessments[0],ratings:{focus:9}}]}));
+});
+
+test('version 1 backups migrate without dropping dog records', () => {
+  const legacy = {version:1,dogs:[{id:'dog-1',name:'Atlas'}],assessments:[],training:[],health:[],goals:[]};
+  const migrated = normalizeData(legacy);
+  assert.equal(migrated.version,2);
+  assert.equal(migrated.dogs[0].name,'Atlas');
+  assert.deepEqual(migrated.feedTypes,[]);
+});
+
+test('feed balances and alerts reflect movements, care and family withdrawals', () => {
+  const data=emptyData();
+  data.dogs.push({id:'dog-1',name:'Atlas'});
+  data.families.push({id:'family-1',name:'Example Family',nextWithdrawalDate:'2026-02-06'});
+  data.feedTypes.push({id:'feed-1',brand:'Example',name:'Adult',bagWeightKg:15,minBags:3,active:true});
+  data.feedMovements.push({id:'m1',typeId:'feed-1',kind:'restock',bags:8,date:'2026-02-01'}, {id:'m2',typeId:'feed-1',kind:'withdraw',bags:6,date:'2026-02-02',familyId:'family-1'});
+  data.health.push({id:'h1',dogId:'dog-1',date:'2026-01-01',dueDate:'2026-02-01',type:'Vacina'});
+  assert.equal(feedStock(data,'feed-1'),2);
+  assert.deepEqual(new Set(alertsFor(data,'2026-02-02').map(a=>a.category)),new Set(['Saúde','Ração','Retiradas']));
+  assert.equal(normalizeData(data).feedMovements.length,2);
+  data.feedMovements[1].bags=9;
+  assert.throws(()=>normalizeData(data),/estoque negativo/);
+});
+
+test('socialization questionnaire covers home and walks', () => {
+  assert.ok(socialQuestions.filter(q=>q.section==='Casa').length>=10);
+  assert.ok(socialQuestions.filter(q=>q.section==='Passeios').length>=10);
+  assert.equal(new Set(socialQuestions.map(q=>q.key)).size,socialQuestions.length);
 });

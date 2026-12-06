@@ -1,59 +1,57 @@
-# CanineVision AI · Dog training operations dashboard
+# CGB · Cão-Guia Bombeiro
 
-> **A working, local-first prototype.** Track dogs, instructor observations, training sessions, goals and care follow-ups in one responsive interface. The dashboard is an independent project and is **not an official CBMDF system**.
+> **Independent, local-first prototype.** A management dashboard for dogs in guide-dog and service-dog training. CGB is **not an official CBMDF product** and is not connected to the reference application's database.
 
-![CanineVision dashboard on desktop](docs/screenshots/dashboard-desktop.png)
+[Open the dashboard](https://enoguarana.github.io/CGB-Cao-Guia-Bombeiro/) · [Reference functionality audit](docs/reference-audit.md) · [Mobile view](docs/screenshots/dashboard-mobile.png)
 
-[Mobile screen](docs/screenshots/dashboard-mobile.png) · [Open the web app](https://enoguarana.github.io/CanineVision-AI/)
+![CGB operational dashboard](docs/screenshots/dashboard-desktop.png)
 
-## What works today
+### Interface preview
 
-- Register and edit dog profiles, including stage, trainer, status, notes and an optional compressed photo.
-- Search and filter profiles; inspect a dog's assessment, training, goal and care history.
-- Record behavior on five observable criteria. The 0–100 score is calculated from **instructor-entered ratings**, not video inference.
-- Record training sessions, outcomes, duration and next date. Track goals and mark them complete.
-- Record consultations, vaccines and other care with optional follow-up dates; flag overdue or upcoming items.
-- Filter reports by dog and date, print a summary, export a CSV, and back up or restore the complete local dataset as JSON.
-- Explore separate **fictional** demo records without mixing them into personal records.
+| Dog tracking | Feed operations | Mobile dashboard |
+| --- | --- | --- |
+| ![Dog list](docs/screenshots/dogs-desktop.png) | ![Feed ledger and projection](docs/screenshots/feed-desktop.png) | ![Mobile dashboard](docs/screenshots/dashboard-mobile.png) |
 
-The user-provided photo is used in the dashboard hero and sidebar. It does not identify any of the fictional demo dogs.
+## Working modules
 
-## Behavioral score
+- **Dogs:** profiles, stage and operational phase, breed, sex, trainer, family and litter links, photos, documents, and a combined timeline.
+- **Behavior:** transparent 0–100 score from five instructor-entered criteria; score history and a 43-field monthly socialization questionnaire covering home and walks. Draft and completed reports are separate.
+- **Training:** sessions and next dates, configurable blocks and exercises, per-exercise scores, session notes, and trend views.
+- **Health:** consultations, vaccines, deworming, medication and other care; next doses, veterinary contact, weights, and heat-cycle observations.
+- **Families:** volunteer profiles, status, household information, dog placement history, and feed withdrawals.
+- **Litters:** parent dogs, birth information, offspring counts, and batch weighing.
+- **Feed:** types and bag weights, restocks, internal consumption, family withdrawals, current balances, monthly outflow and a simple 30-day projection. Stock cannot go below zero through the form.
+- **Alerts:** overdue or upcoming care, low feed stock, upcoming family withdrawals, and birthdays.
+- **Operations:** global search, date and dog filters, CSV export, JSON backup/restore, print view, installable offline shell, and a local team directory.
 
-Each criterion is rated from 1 to 5. The weighted, normalized sum maps all ones to 0 and all fives to 100:
+The attached user-provided photo appears in the dashboard. Demo dogs, families and measurements are clearly fictional and remain separate from personal records.
 
-| Criterion | Weight |
-| --- | ---: |
-| Focus | 25% |
-| Response to distractions | 20% |
-| Recovery after a disruption | 20% |
-| Commands | 20% |
-| Welfare | 15% |
+## How the score works
 
-The score supports **trend review** only. It is not a probability of success, a diagnosis, or an automated admission/discharge decision. The instructor remains responsible for interpreting observations. Care dates do not replace veterinary records or advice.
+Each criterion is rated 1–5. The normalized weighted sum uses focus (25%), distractions (20%), recovery (20%), commands (20%) and welfare (15%). All ones produce 0; all fives produce 100. This is **not an AI prediction, diagnostic result, or automatic aptitude verdict**. The instructor interprets trends and context.
 
-## Run locally
+The earlier `src/predict.py` returned a fixed 84% success probability for any video. That placeholder was removed. No trained or validated video model is included.
 
-No build step or Python dependency is needed for the dashboard:
+## Run and test
 
 ```bash
 python -m http.server 8000 --directory web
-```
-
-Open `http://localhost:8000/`. Records are saved to this browser's local storage. They do not sync across devices or users. Export a JSON backup before clearing browser data. Do not use this static prototype for shared or sensitive operational records without authentication, managed storage, audit history and an agreed retention policy.
-
-Run the rubric and backup validation tests with Node.js 20+:
-
-```bash
 node --test tests/core.test.mjs
 ```
 
-## Project status and next steps
+Open `http://localhost:8000/`. No build step or Python packages are needed for the dashboard. The research scaffold in `src/` has separate dependencies in `requirements.txt`.
 
-The earlier `src/predict.py` returned a fixed 84% success probability regardless of video. That placeholder has been removed: the module now raises an explicit `NotImplementedError`. There is **no trained or validated video model** in this repository. The Python dependencies and `src/utils.py` remain as an experimental research scaffold. A future inference release would require consented footage, a documented dataset, instructor agreement, model evaluation across settings and appropriate privacy controls before displaying any prediction.
+Records and uploaded small files are kept in **this browser's local storage**. Export a JSON backup before clearing browser data. Offline support caches the interface, not a shared database. The local team directory records roles but **does not enforce access permissions**. Do not put sensitive operational or veterinary data in a public browser profile.
 
-The reference CBMDF guide-dog app was accessible only at its Google sign-in screen during implementation. This dashboard follows the visible visual direction and the requested workflow areas, but does not claim feature-for-feature parity with authenticated screens.
+## Reference and current limits
 
-## License
+The [CBMDF guide-dog application](https://cbmdf-cao-guia.web.app/) requires Google sign-in. Its public client bundles expose route and form structure, which informed the [audit](docs/reference-audit.md). Authenticated behavior, actual role permissions, Firebase synchronization, server-side file storage and audit logs could not be verified or reproduced without an authorized account and managed backend. The current CGB release is a functional single-browser counterpart, not a claim of production parity.
+
+## Next implementation priorities
+
+1. Authorized institutional review of the workflows and questionnaire, with screenshots of authenticated screens.
+2. Authenticated multi-user backend with role enforcement, audit logs, backups and retention policy.
+3. Encrypted storage and privacy review for health and family information.
+4. Instructor validation of the behavior rubric, inter-rater agreement, and outcome studies before any predictive model is considered.
 
 See [LICENSE](LICENSE).

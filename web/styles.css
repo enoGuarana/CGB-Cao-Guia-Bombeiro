@@ -7,3 +7,6 @@
 @media(min-width:761px){.hero{height:310px;min-height:310px}.hero-image{height:310px}.hero-image img{object-position:50% 53%}}
 
 .bar-col{position:relative}
+
+.sidebar nav{overflow-y:auto;min-height:0;padding-bottom:12px}.sidebar-bottom{flex:none}.search-label{font-size:12px}@media(max-width:760px){.search-label{display:none}.top-actions #search-button{padding:9px 11px;font-size:19px}.sidebar-photo{display:none}}@media(max-height:850px){.sidebar-photo,.sidebar-note{display:none}}
+@media(max-width:760px){.sidebar{box-shadow:none}.sidebar.open{box-shadow:20px 0 40px #101b2833}}

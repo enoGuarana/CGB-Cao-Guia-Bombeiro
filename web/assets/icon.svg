@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="CGB">
+  <rect width="192" height="192" rx="42" fill="#8e1026"/>
+  <path d="M96 24 155 48v41c0 38-25 64-59 79-34-15-59-41-59-79V48Z" fill="#ffffff" opacity=".14" stroke="#fff" stroke-width="5"/>
+  <text x="96" y="111" fill="#fff" font-family="Arial,sans-serif" font-size="54" font-weight="800" text-anchor="middle">CGB</text>
+  <circle cx="96" cy="132" r="6" fill="#f5bd57"/>
+</svg>
