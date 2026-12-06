@@ -1,8 +1,8 @@
 # CGB · Cão-Guia Bombeiro
 
-> **Independent, local-first prototype.** A management dashboard for dogs in guide-dog and service-dog training. CGB is **not an official CBMDF product** and is not connected to the reference application's database.
+> **Independent, local-first prototype.** A management dashboard for dogs in guide-dog and service-dog training. CGB is an independent project and is not an official institutional product.
 
-[Open the dashboard](https://enoguarana.github.io/CGB-Cao-Guia-Bombeiro/) · [Reference functionality audit](docs/reference-audit.md) · [Mobile view](docs/screenshots/dashboard-mobile.png)
+[Open the dashboard](https://enoguarana.github.io/CGB-Cao-Guia-Bombeiro/) · [Feature overview](docs/features.md) · [Mobile view](docs/screenshots/dashboard-mobile.png)
 
 ![CGB operational dashboard](docs/screenshots/dashboard-desktop.png)
 
@@ -43,9 +43,9 @@ Open `http://localhost:8000/`. No build step or Python packages are needed for t
 
 Records and uploaded small files are kept in **this browser's local storage**. Export a JSON backup before clearing browser data. Offline support caches the interface, not a shared database. The local team directory records roles but **does not enforce access permissions**. Do not put sensitive operational or veterinary data in a public browser profile.
 
-## Reference and current limits
+## Current limits
 
-The [CBMDF guide-dog application](https://cbmdf-cao-guia.web.app/) requires Google sign-in. Its public client bundles expose route and form structure, which informed the [audit](docs/reference-audit.md). Authenticated behavior, actual role permissions, Firebase synchronization, server-side file storage and audit logs could not be verified or reproduced without an authorized account and managed backend. The current CGB release is a functional single-browser counterpart, not a claim of production parity.
+CGB stores records in the current browser. It has no sign-in, shared database, enforced team permissions, cloud file storage, or audit log. These capabilities need a managed backend and account system before multiple people can use it together.
 
 ## Next implementation priorities
 
